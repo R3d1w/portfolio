@@ -10,7 +10,10 @@
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/tailwind.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="" defer></script>
     <script src="js/menu.js" defer></script>
+    <script src="js/contact-kaart.js" defer></script>
   </head>
   <body>
     <a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-10 focus:rounded-lg focus:bg-[#0a1220] focus:px-3 focus:py-2">Ga naar de inhoud</a>
@@ -25,8 +28,17 @@
         <nav id="hoofdmenu" aria-label="Hoofdmenu" class="hidden w-full md:block md:w-auto">
           <ul class="flex flex-col gap-1 py-2 md:flex-row md:gap-2 md:py-0">
             <li><a href="index.html" class="block rounded-lg px-3 py-2">Home</a></li>
-            <li><a href="portfolio.html" class="block rounded-lg px-3 py-2">Portfolio</a></li>
-            <li><a href="project.html" class="block rounded-lg px-3 py-2">Project</a></li>
+            <li class="group relative">
+              <a href="portfolio.html" class="block rounded-lg px-3 py-2">Portfolio</a>
+              <ul class="submenu hidden group-hover:block group-focus-within:block md:absolute md:top-full md:left-0 md:z-20 md:w-64">
+                <li><a href="proj-01.html" class="block rounded-lg px-3 py-2">Mijn portfoliowebsite</a></li>
+                <li><a href="proj-02.html" class="block rounded-lg px-3 py-2">Oefeningen webtechnologie</a></li>
+                <li><a href="proj-03.html" class="block rounded-lg px-3 py-2">Ontwerp en wireframes</a></li>
+                <li><a href="proj-04.html" class="block rounded-lg px-3 py-2">Toegankelijke pagina</a></li>
+                <li><a href="proj-05.html" class="block rounded-lg px-3 py-2">Contactformulier</a></li>
+                <li><a href="proj-06.html" class="block rounded-lg px-3 py-2">Kleur en typografie</a></li>
+              </ul>
+            </li>
             <li><a href="contact.html" class="block rounded-lg px-3 py-2" aria-current="page">Contact</a></li>
           </ul>
         </nav>
@@ -35,7 +47,7 @@
         <main id="inhoud" class="flex flex-col gap-6 lg:col-span-3">
           <h1 class="text-3xl font-bold tracking-tight md:text-4xl">Contact</h1>
           <p class="max-w-2xl">Heb je vragen of wil je meer weten over mijn projecten? Neem gerust contact met mij op. Ik vertel graag meer over mijn werk, interesses en wat ik momenteel aan het leren ben.</p>
-          <<form name="contact" method="POST" data-netlify="true" method="post" class="flex max-w-2xl flex-col gap-4">
+          <form name="contact" method="POST" data-netlify="true" class="flex max-w-2xl flex-col gap-4">
             <div class="grid grid-cols-1 gap-2 sm:grid-cols-4">
               <label for="naam">Naam:</label>
               <div class="sm:col-span-3"><input type="text" id="naam" name="naam" autocomplete="name" required class="w-full rounded-lg border border-white/30 bg-white/5 px-3 py-2"></div>
@@ -50,6 +62,11 @@
             </div>
             <button type="submit" class="knop inline-flex items-center gap-2 self-start rounded-lg px-6 py-2 font-bold"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5 shrink-0" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>Versturen</button>
           </form>
+          <section class="flex flex-col gap-3">
+            <h2 class="text-xl font-bold tracking-tight">Waar vind je mij?</h2>
+            <p class="max-w-2xl text-sm">De speld op de kaart staat ongeveer in Rumst.</p>
+            <div id="kaart" role="region" aria-label="Kaart van Rumst" class="relative z-0 h-80 max-w-2xl rounded-lg"></div>
+          </section>
         </main>
         <aside class="grid grid-cols-1 content-start gap-4 sm:grid-cols-2 lg:grid-cols-1">
           <section class="rounded-lg border border-white/15 bg-white/5 p-4">
